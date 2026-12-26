@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login — Wellness by Leïla</title>
+    <!-- Elegant Fonts matching the logo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="login-wrapper">
+        <div class="login-card">
+            <!-- Brand Header -->
+            <div class="brand-header">
+                <img src="assets/logo.png" alt="Wellness by Leïla" class="brand-logo">
+                <h1 class="brand-title">Espace Admin</h1>
+                <p class="brand-subtitle">Connectez-vous pour gérer vos clients</p>
+            </div>
+
+            <!-- Error / Success Message Box -->
+            <div id="errorMessage" class="error-box hidden"></div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="login-form">
+                <div class="input-group">
+                    <label for="email">Adresse Email</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        placeholder="admin@wellnessbyleila.com" 
+                        required 
+                        autocomplete="email"
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Mot de passe</label>
+                    <div class="password-wrapper">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            placeholder="••••••••" 
+                            required 
+                            autocomplete="current-password"
+                        >
+                        <button type="button" id="togglePassword" class="toggle-password" aria-label="Afficher le mot de passe">
+                            Voir
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" id="loginBtn" class="btn-primary">
+                    <span id="btnText">Se connecter</span>
+                    <span id="btnSpinner" class="spinner hidden"></span>
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <p>© 2026 Wellness by Leïla • Accès réservé</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de bord — Wellness by Leïla</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body class="dashboard-body">
+
+    <div class="app-layout">
+        <!-- Overlay mobile -->
+        <div id="sidebarOverlay" class="sidebar-overlay hidden"></div>
+
+        <!-- Menu latéral -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-brand">
+                <img src="assets/logo.png" alt="Wellness by Leïla" class="sidebar-logo">
+                <div>
+                    <div class="sidebar-title">Wellness by Leïla</div>
+                    <div class="sidebar-sub">Admin Panel</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-section="dashboard">
+                    <span>1. Gestion Dashboard</span>
+                </button>
+                <button class="nav-item" data-section="clients">
+                    <span>2. Gestion Client</span>
+                </button>
+                <button class="nav-item" data-section="packs">
+                    <span>3. Gestion Pack</span>
+                </button>
+                <button class="nav-item" data-section="stats">
+                    <span>4. Gestion Stats</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="btn-outline btn-full">Déconnexion</button>
+            </div>
+        </aside>
+
+        <!-- Zone principale -->
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="menuToggleBtn" class="menu-toggle" aria-label="Ouvrir le menu">☰</button>
+                    <div>
+                        <h1 id="pageTitle" class="topbar-title">Gestion Dashboard</h1>
+                        <span class="topbar-subtitle">Wellness by Leïla</span>
+                    </div>
+                </div>
+                <div id="adminEmail" class="admin-badge"></div>
+            </header>
+
+            <main class="dashboard-container">
+
+                <!-- 1. GESTION DASHBOARD -->
+                <section id="section-dashboard" class="section-panel active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-label">Total Clients</span>
+                            <strong id="dashTotalClients" class="stat-value">0</strong>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Nouveaux ce mois</span>
+                            <strong id="dashMonthClients" class="stat-value">0</strong>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Packs Actifs</span>
+                            <strong id="dashActivePacks" class="stat-value">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="panel-header">
+                        <h2>Clients récents</h2>
+                        <button class="btn-primary btn-auto" data-go="clients">Gérer les clients</button>
+                    </div>
+
+                    <div class="table-card">
+                        <div class="table-responsive">
+                            <table class="clients-table">
+                                <thead>
+                                    <tr>
+                                        <th>Nom complet</th>
+                                        <th>Téléphone</th>
+                                        <th>Pack</th>
+                                        <th>Statut</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentClientsBody">
+                                    <tr><td colspan="4" class="empty-state">Chargement...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. GESTION CLIENT -->
+<!-- 2. GESTION CLIENT -->
+<section id="section-clients" class="section-panel">
+    <div class="actions-bar">
+        <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Rechercher par nom, prénom, WhatsApp, email ou pack..."
+        >
+        <button id="openClientModalBtn" type="button" class="btn-primary btn-auto">+ Ajouter un client</button>
+    </div>
+
+    <div class="table-card">
+        <div class="table-responsive">
+            <table class="clients-table">
+                <thead>
+                    <tr>
+                        <th>Client</th>
+                        <th>WhatsApp</th>
+                        <th>Email</th>
+                        <th>Pack / Service</th>
+                        <th>Payé</th>
+                        <th>Reste</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="clientsTableBody">
+                    <tr><td colspan="8" class="empty-state">Chargement des clients...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+
+                <!-- 3. GESTION PACK -->
+<section id="section-packs" class="section-panel">
+    <div class="actions-bar">
+        <input
+            type="text"
+            id="searchPackInput"
+            class="search-input"
+            placeholder="Rechercher un pack ou un service..."
+        >
+        <button id="seedPacksBtn" type="button" class="btn-outline">Charger packs affiche</button>
+        <button id="openPackModalBtn" type="button" class="btn-primary btn-auto">+ Ajouter un pack</button>
+    </div>
+
+    <div class="table-card">
+        <div class="table-responsive">
+            <table class="clients-table">
+                <thead>
+                    <tr>
+                        <th>Titre du pack</th>
+                        <th>Services inclus</th>
+                        <th>Prix (MAD)</th>
+                        <th>Séances</th>
+                        <th>Durée</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="packsTableBody">
+                    <tr><td colspan="7" class="empty-state">Chargement des packs...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+                <!-- 4. GESTION STATS -->
+                <section id="section-stats" class="section-panel">
+                    <div class="stats-grid stats-grid-4">
+                        <div class="stat-card">
+                            <span class="stat-label">Total Clients</span>
+                            <strong id="statTotalClients" class="stat-value">0</strong>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Clients Actifs</span>
+                            <strong id="statActiveClients" class="stat-value">0</strong>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Packs Disponibles</span>
+                            <strong id="statTotalPacks" class="stat-value">0</strong>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Revenu Estimé (MAD)</span>
+                            <strong id="statEstimatedRevenue" class="stat-value">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="charts-grid">
+    <div class="chart-card">
+        <h3>Répartition des clients par statut</h3>
+        <div class="chart-box">
+            <canvas id="statusChart"></canvas>
+        </div>
+    </div>
+    <div class="chart-card">
+        <h3>Clients par pack</h3>
+        <div class="chart-box">
+            <canvas id="packsChart"></canvas>
+        </div>
+    </div>
+</div>
+
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Modale Client -->
+<div id="clientModal" class="modal-overlay hidden">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h2 id="clientModalTitle">Nouveau client</h2>
+            <button id="closeClientModalBtn" type="button" class="modal-close" aria-label="Fermer">&times;</button>
+        </div>
+        <form id="clientForm" class="modal-form">
+            <input type="hidden" id="clientId">
+
+            <div class="form-row">
+                <div class="input-group">
+                    <label for="clientLastName">Nom *</label>
+                    <input type="text" id="clientLastName" placeholder="Ex: Benali" required>
+                </div>
+                <div class="input-group">
+                    <label for="clientFirstName">Prénom *</label>
+                    <input type="text" id="clientFirstName" placeholder="Ex: Salma" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="input-group">
+                    <label for="clientWhatsapp">Numéro WhatsApp *</label>
+                    <input type="tel" id="clientWhatsapp" placeholder="06 00 00 00 00 ou +212 6..." required>
+                </div>
+                <div class="input-group">
+                    <label for="clientEmail">Email (optionnel)</label>
+                    <input type="email" id="clientEmail" placeholder="client@exemple.com">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="input-group">
+                    <label for="clientPack">Pack choisi</label>
+                    <select id="clientPack">
+                        <option value="">Aucun pack</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="clientService">Service choisi</label>
+                    <select id="clientService">
+                        <option value="">Sélectionner un service</option>
+                    </select>
+                </div>
+            </div>
+
+           <div class="form-row form-row-3">
+    <div class="input-group">
+        <label for="clientPackAmount">Montant du pack (MAD)</label>
+        <input type="number" id="clientPackAmount" min="0" step="1" value="0">
+    </div>
+    <div class="input-group">
+        <label for="clientPaid">Montant payé (MAD)</label>
+        <input type="number" id="clientPaid" min="0" step="1" value="0">
+    </div>
+    <div class="input-group">
+        <label>Reste à payer (auto)</label>
+        <div id="clientRemainingPreview" class="calc-preview is-paid">0 MAD</div>
+    </div>
+</div>
+
+
+
+            <div class="input-group">
+                <label for="clientStatus">Statut</label>
+                <select id="clientStatus">
+                    <option value="Actif">Actif</option>
+                    <option value="Inactif">Inactif</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="clientNotes">Notes / Soins</label>
+                <textarea id="clientNotes" rows="2" placeholder="Préférences, remarques..."></textarea>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" id="cancelClientModalBtn" class="btn-outline">Annuler</button>
+                <button type="submit" id="saveClientBtn" class="btn-primary btn-auto">Enregistrer</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+    <!-- Modale Pack -->
+<div id="packModal" class="modal-overlay hidden">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h2 id="packModalTitle">Nouveau pack</h2>
+            <button id="closePackModalBtn" class="modal-close" aria-label="Fermer">&times;</button>
+        </div>
+        <form id="packForm" class="modal-form">
+            <input type="hidden" id="packId">
+
+            <div class="input-group">
+                <label for="packName">Titre du pack *</label>
+                <input type="text" id="packName" placeholder="Ex: Soins Visage & Anti-Âge" required>
+            </div>
+
+            <div class="input-group">
+                <label for="packServices">Services du pack (1 service par ligne) *</label>
+                <textarea
+                    id="packServices"
+                    rows="6"
+                    placeholder="HydraFacial / HydraBoost&#10;Hydra Glow (cocktail de vitamines)&#10;Microneedling (Dermapen)"
+                    required
+                ></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="input-group">
+                    <label for="packPrice">Prix (MAD) *</label>
+                    <input type="number" id="packPrice" min="0" step="1" placeholder="1200" required>
+                </div>
+                <div class="input-group">
+                    <label for="packSessions">Nombre de séances *</label>
+                    <input type="number" id="packSessions" min="1" step="1" placeholder="5" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="input-group">
+                    <label for="packDuration">Durée</label>
+                    <input type="text" id="packDuration" placeholder="Ex: 1 mois">
+                </div>
+                <div class="input-group">
+                    <label for="packStatus">Statut</label>
+                    <select id="packStatus">
+                        <option value="Actif">Actif</option>
+                        <option value="Inactif">Inactif</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" id="cancelPackModalBtn" class="btn-outline">Annuler</button>
+                <button type="submit" id="savePackBtn" class="btn-primary btn-auto">Enregistrer</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+    <script type="module" src="js/client.js"></script>
+</body>
+</html>
